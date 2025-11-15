@@ -1,0 +1,221 @@
+# Styled-GIT Configuration File
+# Modify these settings for your training setup
+
+# ============================================================================
+# Model Configuration
+# ============================================================================
+model:
+  # Vision encoder (must be CLIP model)
+  vision_encoder: "openai/clip-vit-base-patch32"
+  
+  # Language decoder (must be GPT-2 variant)
+  language_decoder: "gpt2"
+  
+  # Number of emotion/style categories
+  num_styles: 9
+  
+  # Fourier mixer gamma parameter
+  gamma_value: 1.0
+  
+  # Maximum caption length in tokens
+  max_caption_length: 50
+  
+  # Image input size (224 for CLIP)
+  image_size: 224
+
+
+# ============================================================================
+# Training Configuration
+# ============================================================================
+training:
+  # Number of training epochs
+  num_epochs: 50
+  
+  # Batch size for training
+  batch_size: 64
+  
+  # Learning rate
+  learning_rate: 5.0e-5
+  
+  # Weight decay for regularization
+  weight_decay: 1.0e-4
+  
+  # Number of warmup steps
+  warmup_steps: 500
+  
+  # Gradient accumulation steps
+  accumulation_steps: 1
+  
+  # Gradient clipping max norm
+  gradient_clipping: 1.0
+  
+  # Mixed precision training (fp16)
+  mixed_precision: false
+  
+  # Number of workers for data loading
+  num_workers: 4
+  
+  # Save checkpoint every N epochs
+  save_every: 5
+  
+  # Evaluate every N epochs
+  eval_every: 1
+  
+  # Random seed for reproducibility
+  seed: 42
+
+
+# ============================================================================
+# Data Configuration
+# ============================================================================
+data:
+  # Training CSV path
+  train_csv: "dataset/train.csv"
+  
+  # Validation CSV path
+  val_csv: "dataset/val.csv"
+  
+  # CSV column names
+  image_column: "image_file"
+  caption_column: "utterance"
+  emotion_column: "emotion_label"
+  language_column: "language"
+  
+  # Filter data by language
+  language_filter: "english"
+  
+  # Maximum samples to use (null = all)
+  max_train_samples: null
+  max_val_samples: null
+  
+  # Data preprocessing
+  preprocessing:
+    # Image normalization (CLIP standard)
+    mean: [0.48145466, 0.4578275, 0.40821073]
+    std: [0.26862954, 0.26130258, 0.27577711]
+    
+    # JPEG compression quality for augmentation
+    augmentation_quality: 85
+
+
+# ============================================================================
+# Output Configuration
+# ============================================================================
+output:
+  # Output directory for checkpoints
+  output_dir: "./checkpoints"
+  
+  # Save training configuration
+  save_config: true
+  
+  # Save training history as CSV
+  save_history: true
+  
+  # Log directory for TensorBoard (future feature)
+  log_dir: "./logs"
+  
+  # Checkpoint naming format
+  checkpoint_prefix: "checkpoint"
+
+
+# ============================================================================
+# Inference Configuration
+# ============================================================================
+inference:
+  # Beam search width
+  num_beams: 5
+  
+  # Maximum generation length
+  max_generation_length: 50
+  
+  # Sampling parameters
+  temperature: 1.0
+  do_sample: false
+  top_k: null
+  top_p: null
+  
+  # Batch size for batch inference
+  inference_batch_size: 32
+
+
+# ============================================================================
+# Evaluation Configuration
+# ============================================================================
+evaluation:
+  # Compute BLEU score
+  compute_bleu: true
+  
+  # Compute semantic similarity
+  compute_similarity: true
+  
+  # Compute perplexity
+  compute_perplexity: false
+  
+  # Sentence transformer model for semantic similarity
+  similarity_model: "all-MiniLM-L6-v2"
+  
+  # Evaluation batch size
+  eval_batch_size: 32
+  
+  # Number of samples for evaluation
+  num_eval_samples: 500
+
+
+# ============================================================================
+# Hardware Configuration
+# ============================================================================
+hardware:
+  # Use GPU if available
+  use_cuda: true
+  
+  # CUDA device ID
+  cuda_device: 0
+  
+  # Mixed precision (automatic mixed precision)
+  use_amp: false
+  
+  # Pin memory for faster data loading
+  pin_memory: true
+
+
+# ============================================================================
+# Advanced Configuration
+# ============================================================================
+advanced:
+  # Freeze CLIP encoder during training
+  freeze_clip: false
+  
+  # Fine-tune only decoder
+  freeze_decoder: false
+  
+  # Use distributed data parallel
+  distributed: false
+  
+  # Number of GPU processes for DDP
+  num_processes: 1
+  
+  # Logarithmic learning rate schedule
+  use_scheduler: true
+  
+  # Scheduler type: "linear", "cosine", "exponential"
+  scheduler_type: "linear"
+
+
+# ============================================================================
+# Grid Search Configuration (for hyperparameter tuning)
+# ============================================================================
+grid_search:
+  # Enable grid search
+  enabled: false
+  
+  # Parameters to search over
+  gamma_values: [0.8, 0.6, 0.4, 0.2, 0.0, -0.2, -0.4, -0.6, -0.8, -1.0]
+  learning_rates: [5.0e-5, 1.0e-4, 1.0e-5]
+  batch_sizes: [32, 64]
+  
+  # Checkpoint directory base
+  checkpoint_base: "./checkpoints_gs"
+  
+  # Epochs per grid search configuration
+  epochs_per_config: 20
+
